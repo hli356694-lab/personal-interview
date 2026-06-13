@@ -1,0 +1,160 @@
+/* ===== Contact Section ===== */
+.contact {
+  background: #0a0f1a;
+  text-align: center;
+  padding: 8rem 2rem;
+  position: relative;
+}
+
+.contact::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+}
+
+.contact-label {
+  font-family: 'Karla', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #00d4ff;
+  margin-bottom: 1rem;
+}
+
+.contact-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f5f3ee;
+  margin-bottom: 1rem;
+}
+
+.contact-sub {
+  color: #64748b;
+  font-size: 1.1rem;
+  margin-bottom: 4rem;
+}
+
+/* ===== Contact Cards ===== */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem;
+  background: #0f1621;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #94a3b8;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  border-radius: 16px;
+}
+
+.contact-card.github::after {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.06), transparent);
+}
+.contact-card.email::after {
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.08), transparent);
+}
+.contact-card.wechat::after {
+  background: radial-gradient(circle at center, rgba(46, 196, 182, 0.08), transparent);
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  color: #f5f3ee;
+}
+
+.contact-card:hover::after {
+  opacity: 1;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s;
+}
+
+.contact-card:hover .contact-icon {
+  transform: scale(1.2);
+}
+
+.contact-card span:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+/* WeChat QR placeholder */
+.wechat-popup {
+  position: absolute;
+  bottom: calc(100% + 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #0f1621;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.contact-card.wechat:hover .wechat-popup,
+.wechat-popup.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.wechat-popup .wechat-id {
+  padding: 0.75rem 1.25rem;
+  background: rgba(46, 196, 182, 0.08);
+  border-radius: 10px;
+  font-family: 'Karla', sans-serif;
+  font-size: 0.9rem;
+  color: #2ec4b6;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-card {
+    width: 100%;
+    justify-content: center;
+  }
+}
